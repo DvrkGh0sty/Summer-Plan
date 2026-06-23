@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Zero — Summer 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@200;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080C10;
+    --surface: #0E1318;
+    --card: #121820;
+    --border: #1E2730;
+    --accent: #00E5FF;
+    --accent2: #7B61FF;
+    --accent3: #FF6B35;
+    --gold: #FFD166;
+    --green: #06D6A0;
+    --text: #E8EDF2;
+    --muted: #5A6878;
+    --faint: #1A2330;
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 99px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.5s step-end infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-mission {
+    max-width: 520px;
+    font-size: 1rem;
+    color: #8A9BAE;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .scroll-cta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .scroll-cta svg { opacity: 0.5; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,12,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── DAILY SCHEDULE ── */
+  .schedule-grid {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: default;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .schedule-item:hover {
+    border-color: var(--border);
+    background: var(--faint);
+  }
+
+  .schedule-item:hover::before { opacity: 1; }
+
+  .schedule-item.cat-study::before { background: var(--accent); }
+  .schedule-item.cat-faith::before { background: var(--gold); }
+  .schedule-item.cat-body::before { background: var(--green); }
+  .schedule-item.cat-create::before { background: var(--accent3); }
+  .schedule-item.cat-rest::before { background: var(--accent2); }
+
+  .schedule-time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .schedule-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .schedule-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 99px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .badge-study { background: rgba(0,229,255,0.1); color: var(--accent); }
+  .badge-faith { background: rgba(255,209,102,0.1); color: var(--gold); }
+  .badge-body { background: rgba(6,214,160,0.1); color: var(--green); }
+  .badge-create { background: rgba(255,107,53,0.1); color: var(--accent3); }
+  .badge-rest { background: rgba(123,97,255,0.1); color: var(--accent2); }
+
+  /* ── ROADMAP TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .roadmap-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .roadmap-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: all 0.2s;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .roadmap-item:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-2px); }
+  .roadmap-item.done { opacity: 0.5; }
+  .roadmap-item.done .roadmap-num { background: var(--green); color: var(--bg); }
+
+  .roadmap-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--faint);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .roadmap-name { font-size: 0.9rem; font-weight: 500; }
+
+  /* ── CODING PHASES ── */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .phase-card:hover { border-color: rgba(123,97,255,0.4); }
+
+  .phase-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at top right, rgba(123,97,255,0.08), transparent 70%);
+  }
+
+  .phase-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .phase-topics {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-topics li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .phase-topics li::before {
+    content: '—';
+    color: var(--border);
+  }
+
+  .phase-projects-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase-projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    background: rgba(255,107,53,0.08);
+    border: 1px solid rgba(255,107,53,0.2);
+    color: var(--accent3);
+    border-radius: 99px;
+  }
+
+  /* ── WORKOUT GRID ── */
+  .workout-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .workout-week { grid-template-columns: repeat(4, 1fr); }
+    nav .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .workout-week { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .workout-day {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .workout-day:hover {
+    border-color: rgba(6,214,160,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(6,214,160,0.06);
+  }
+
+  .workout-day-name {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .workout-day-type {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    color: var(--green);
+  }
+
+  .workout-day-type.sunday { color: var(--accent2); }
+  .workout-day-type.bball { color: var(--accent); }
+
+  .workout-exercises {
+    list-style: none;
+    text-align: left;
+  }
+
+  .workout-exercises li {
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 0.15rem 0;
+  }
+
+  /* ── RULES ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .rule-card:hover { border-color: rgba(0,229,255,0.2); }
+
+  .rule-num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--border);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 0.15rem;
+  }
+
+  .rule-text { font-size: 0.9rem; line-height: 1.5; }
+
+  /* ── FAITH ── */
+  .faith-card {
+    background: linear-gradient(135deg, rgba(255,209,102,0.06) 0%, rgba(123,97,255,0.06) 100%);
+    border: 1px solid rgba(255,209,102,0.15);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .faith-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .faith-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .faith-pillars {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .faith-pillar {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(255,209,102,0.2);
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+  }
+
+  /* ── PROGRESS TRACKER ── */
+  .tracker-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .tracker-days {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .tracker-days span {
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18px, 1fr));
+    gap: 4px;
+  }
+
+  .day-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--faint);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .day-dot:hover { border-color: var(--accent); }
+  .day-dot.filled { background: var(--accent); border-color: var(--accent); }
+  .day-dot.filled:hover { background: var(--green); border-color: var(--green); }
+
+  .tracker-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+
+  .completion-bar-wrap {
+    margin-top: 2rem;
+  }
+
+  .completion-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .completion-label span { color: var(--accent); }
+
+  .bar-track {
+    height: 6px;
+    background: var(--faint);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── SUCCESS BOX ── */
+  .success-box {
+    background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, rgba(123,97,255,0.04) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+  }
+
+  .success-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .success-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .success-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(6,214,160,0.15);
+    border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .success-check svg { width: 10px; height: 10px; color: var(--green); }
+  .success-item-text { font-size: 0.88rem; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  footer strong { color: var(--accent); }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SUBJECT ROTATION ── */
+  .rotation-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .rotation-table th, .rotation-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  .rotation-table th {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .rotation-table tr:hover td { background: var(--faint); }
+
+  .day-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .subject-tag {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .st-math { background: rgba(0,229,255,0.1); color: var(--accent); }
+  .st-cs { background: rgba(123,97,255,0.1); color: var(--accent2); }
+  .st-eng { background: rgba(255,209,102,0.1); color: var(--gold); }
+  .st-zulu { background: rgba(255,107,53,0.1); color: var(--accent3); }
+  .st-weak { background: rgba(6,214,160,0.1); color: var(--green); }
+  .st-rev { background: rgba(90,104,120,0.2); color: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PZ//2026</div>
+  <ul class="nav-links">
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#coding">Coding</a></li>
+    <li><a href="#workout">Training</a></li>
+    <li><a href="#tracker">Progress</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Summer 2026 · Mission Active</div>
+    <h1>Project<br>Zero</h1>
+    <p class="hero-sub">Enter school ahead. Leave no stone unturned.</p>
+    <p class="hero-mission">79 days to master Physics, Chemistry, Maths, Computer Science, C++, fitness, faith, and content creation. Not perfect — consistent.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">79</div>
+        <div class="hero-stat-label">Days</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">Subjects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">80%</div>
+        <div class="hero-stat-label">Target</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1</div>
+        <div class="hero-stat-label">Mission</div>
+      </div>
+    </div>
+    <div class="scroll-cta">
+      <span>Scroll to explore</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DAILY SCHEDULE -->
+<section class="section fade-in" id="schedule">
+  <div class="section-eyebrow">Daily Structure</div>
+  <h2 class="section-title">The Daily Blueprint</h2>
+  <p class="section-desc">Every day runs on this skeleton. Study, train, create, pray. Repeat 79 times.</p>
+
+  <div class="schedule-grid">
+    <div class="schedule-item cat-rest">
+      <div class="schedule-time">8:00 – 8:50</div>
+      <div class="schedule-label">Wake Up · Prayer · Shower · Breakfast<span class="schedule-badge badge-rest">Morning</span></div>
+    </div>
+    <div class="schedule-item cat-study">
+      <div class="schedule-time">10:00 – 12:00</div>
+      <div class="schedule-label">Physical Science (Physics + Chemistry)<span class="schedule-badge badge-study">Study</span></div>
+    </div>
+    <div class="schedule-item cat-rest">
+      <div class="schedule-time">12:00 – 1:00</div>
+      <div class="schedule-label">Lunch & Rest<span class="schedule-badge badge-rest">Break</span></div>
+    </div>
+    <div class="schedule-item cat-study">
+      <div class="schedule-time">1:00 – 2:30</div>
+      <div class="schedule-label">Maths / Computer Science<span class="schedule-badge badge-study">Study</span></div>
+    </div>
+    <div class="schedule-item cat-rest">
+      <div class="schedule-time">2:30 – 3:00</div>
+      <div class="schedule-label">Break<span class="schedule-badge badge-rest">Rest</span></div>
+    </div>
+    <div class="schedule-item cat-study">
+      <div class="schedule-time">3:00 – 4:00</div>
+      <div class="schedule-label">English / Zulu<span class="schedule-badge badge-study">Study</span></div>
+    </div>
+    <div class="schedule-item cat-body">
+      <div class="schedule-time">4:00 – 5:00</div>
+      <div class="schedule-label">Workout / Basketball<span class="schedule-badge badge-body">Train</span></div>
+    </div>
+    <div class="schedule-item cat-body">
+      <div class="schedule-time">5:00 – 5:30</div>
+      <div class="schedule-label">Recovery & Snack<span class="schedule-badge badge-body">Recover</span></div>
+    </div>
+    <div class="schedule-item cat-study">
+      <div class="schedule-time">5:30 – 6:30</div>
+      <div class="schedule-label">C++ Coding<span class="schedule-badge badge-study">Code</span></div>
+    </div>
+    <div class="schedule-item cat-rest">
+      <div class="schedule-time">7:00 – 8:40</div>
+      <div class="schedule-label">Dinner & Dishes<span class="schedule-badge badge-rest">Evening</span></div>
+    </div>
+    <div class="schedule-item cat-faith">
+      <div class="schedule-time">8:40 – 9:00</div>
+      <div class="schedule-label">Devotion & Evening Prayer<span class="schedule-badge badge-faith">Faith</span></div>
+    </div>
+    <div class="schedule-item cat-create">
+      <div class="schedule-time">9:00 – 10:00</div>
+      <div class="schedule-label">YouTube Script & Editing<span class="schedule-badge badge-create">Create</span></div>
+    </div>
+    <div class="schedule-item cat-rest">
+      <div class="schedule-time">10:00 – 11:00</div>
+      <div class="schedule-label">Free Time · Wind Down · Sleep at 11:00<span class="schedule-badge badge-rest">Wind Down</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SUBJECT ROTATION -->
+<section class="section fade-in" id="rotation">
+  <div class="section-eyebrow">Weekly Rotation</div>
+  <h2 class="section-title">Subject Schedule</h2>
+  <p class="section-desc">Maths and CS alternate through the week. Languages mirror that rhythm.</p>
+
+  <table class="rotation-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Block 2 (1:00–2:30)</th>
+        <th>Block 3 (3:00–4:00)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="day-pill">Mon</span></td>
+        <td><span class="subject-tag st-math">Maths</span></td>
+        <td><span class="subject-tag st-eng">English</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Tue</span></td>
+        <td><span class="subject-tag st-cs">Computer Science</span></td>
+        <td><span class="subject-tag st-zulu">Zulu</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Wed</span></td>
+        <td><span class="subject-tag st-math">Maths</span></td>
+        <td><span class="subject-tag st-eng">English</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Thu</span></td>
+        <td><span class="subject-tag st-cs">Computer Science</span></td>
+        <td><span class="subject-tag st-zulu">Zulu</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Fri</span></td>
+        <td><span class="subject-tag st-math">Maths</span></td>
+        <td><span class="subject-tag st-eng">English</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Sat</span></td>
+        <td><span class="subject-tag st-cs">Computer Science</span></td>
+        <td><span class="subject-tag st-zulu">Zulu</span></td>
+      </tr>
+      <tr>
+        <td><span class="day-pill">Sun</span></td>
+        <td><span class="subject-tag st-weak">Weakest Subject</span></td>
+        <td><span class="subject-tag st-rev">Review</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="divider">
+
+<!-- ROADMAP -->
+<section class="section fade-in" id="roadmap">
+  <div class="section-eyebrow">Curriculum</div>
+  <h2 class="section-title">Science Roadmaps</h2>
+  <p class="section-desc">Click topics to mark them complete. Progress, not perfection.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('physics')">⚡ Physics</button>
+    <button class="tab-btn" onclick="switchTab('chemistry')">🧪 Chemistry</button>
+  </div>
+
+  <div class="tab-content active" id="tab-physics">
+    <div class="roadmap-list" id="physics-list"></div>
+  </div>
+  <div class="tab-content" id="tab-chemistry">
+    <div class="roadmap-list" id="chemistry-list"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CODING -->
+<section class="section fade-in" id="coding">
+  <div class="section-eyebrow">C++ Journey</div>
+  <h2 class="section-title">Coding Phases</h2>
+  <p class="section-desc">Three phases over 11 weeks. From basics to full OOP systems.</p>
+
+  <div class="phases">
+    <div class="phase-card">
+      <div class="phase-label">Phase 1 · Weeks 1–3</div>
+      <div class="phase-title">The Foundation</div>
+      <ul class="phase-topics">
+        <li>Variables & Data Types</li>
+        <li>Loops & Conditionals</li>
+        <li>Functions</li>
+        <li>Arrays</li>
+      </ul>
+      <div class="phase-projects-label">Build</div>
+      <div class="phase-projects">
+        <span class="project-tag">Grade Calculator</span>
+        <span class="project-tag">Number Guesser</span>
+        <span class="project-tag">Quiz Game</span>
+        <span class="project-tag">Calculator</span>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 2 · Weeks 4–6</div>
+      <div class="phase-title">Data & Files</div>
+      <ul class="phase-topics">
+        <li>Vectors</li>
+        <li>Strings</li>
+        <li>Structs</li>
+        <li>File Handling</li>
+      </ul>
+      <div class="phase-projects-label">Build</div>
+      <div class="phase-projects">
+        <span class="project-tag">Student Database</span>
+        <span class="project-tag">Contact Book</span>
+        <span class="project-tag">Expense Tracker</span>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Phase 3 · Weeks 7–11</div>
+      <div class="phase-title">Object-Oriented</div>
+      <ul class="phase-topics">
+        <li>Classes & Objects</li>
+        <li>Inheritance</li>
+        <li>Polymorphism</li>
+        <li>OOP Patterns</li>
+      </ul>
+      <div class="phase-projects-label">Build</div>
+      <div class="phase-projects">
+        <span class="project-tag">Library System</span>
+        <span class="project-tag">Inventory System</span>
+        <span class="project-tag">Mini Game</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WORKOUT -->
+<section class="section fade-in" id="workout">
+  <div class="section-eyebrow">Physical Training</div>
+  <h2 class="section-title">Weekly Training Split</h2>
+  <p class="section-desc">Push, pull, legs, basketball, recovery — the full picture.</p>
+
+  <div class="workout-week">
+    <div class="workout-day">
+      <div class="workout-day-name">Monday</div>
+      <div class="workout-day-type">Push</div>
+      <ul class="workout-exercises">
+        <li>Push-ups</li>
+        <li>Pike Push-ups</li>
+        <li>Diamond Push-ups</li>
+        <li>Dips</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Tuesday</div>
+      <div class="workout-day-type">Pull</div>
+      <ul class="workout-exercises">
+        <li>Pull-ups</li>
+        <li>Chin-ups</li>
+        <li>Negative Pull-ups</li>
+        <li>Dead Hangs</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Wednesday</div>
+      <div class="workout-day-type bball">Basketball</div>
+      <ul class="workout-exercises">
+        <li>Ball Handling</li>
+        <li>Layups</li>
+        <li>Shooting</li>
+        <li>Game Play</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Thursday</div>
+      <div class="workout-day-type">Legs</div>
+      <ul class="workout-exercises">
+        <li>Squats</li>
+        <li>Bulgarian Splits</li>
+        <li>Lunges</li>
+        <li>Calf Raises</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Friday</div>
+      <div class="workout-day-type">Upper Body</div>
+      <ul class="workout-exercises">
+        <li>Pull-ups</li>
+        <li>Push-ups</li>
+        <li>Pike Push-ups</li>
+        <li>Chin-ups</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Saturday</div>
+      <div class="workout-day-type bball">Basketball</div>
+      <ul class="workout-exercises">
+        <li>Skills</li>
+        <li>Shooting</li>
+        <li>Conditioning</li>
+        <li>1v1 / Scrimmage</li>
+      </ul>
+    </div>
+    <div class="workout-day">
+      <div class="workout-day-name">Sunday</div>
+      <div class="workout-day-type sunday">Recovery</div>
+      <ul class="workout-exercises">
+        <li>Stretching</li>
+        <li>Mobility work</li>
+        <li>Light Walk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAITH -->
+<section class="section fade-in" id="faith">
+  <div class="section-eyebrow">Spiritual Discipline</div>
+  <h2 class="section-title">Faith Plan</h2>
+
+  <div class="faith-card">
+    <div class="faith-icon">✝</div>
+    <div class="faith-title">Anchored in Purpose</div>
+    <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.8;">Morning prayer to start with intention. Evening devotion and prayer to close with gratitude. God is not a footnote — He's the foundation.</p>
+    <div class="faith-pillars">
+      <span class="faith-pillar">Gratitude</span>
+      <span class="faith-pillar">Guidance</span>
+      <span class="faith-pillar">Discipline</span>
+      <span class="faith-pillar">Wisdom</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROGRESS TRACKER -->
+<section class="section fade-in" id="tracker">
+  <div class="section-eyebrow">Progress</div>
+  <h2 class="section-title">Day Tracker</h2>
+  <p class="section-desc">Click each square to mark a completed day. Build the streak.</p>
+
+  <div class="tracker-wrap">
+    <div class="tracker-header">
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:0.25rem">Days Completed</div>
+        <div class="tracker-days"><span id="days-done">0</span> of 79</div>
+      </div>
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:0.25rem">Consistency</div>
+        <div class="tracker-days"><span id="pct-done">0%</span></div>
+      </div>
+    </div>
+
+    <div class="day-grid" id="day-grid"></div>
+
+    <div class="tracker-legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--faint); border: 1px solid var(--border);"></div>
+        Not yet
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--accent);"></div>
+        Completed
+      </div>
+    </div>
+
+    <div class="completion-bar-wrap">
+      <div class="completion-label">
+        <span>Overall Progress</span>
+        <span id="bar-label">0 / 79 days</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="bar-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- RULES -->
+<section class="section fade-in" id="rules">
+  <div class="section-eyebrow">Operating System</div>
+  <h2 class="section-title">Project Zero Rules</h2>
+  <p class="section-desc">Ten laws. Non-negotiable.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card"><div class="rule-num">01</div><div class="rule-text">Wake up at 8:00 AM. No exceptions.</div></div>
+    <div class="rule-card"><div class="rule-num">02</div><div class="rule-text">No doomscrolling in bed. Get up immediately.</div></div>
+    <div class="rule-card"><div class="rule-num">03</div><div class="rule-text">Complete study blocks before any gaming.</div></div>
+    <div class="rule-card"><div class="rule-num">04</div><div class="rule-text">Coding every single day. No skipping.</div></div>
+    <div class="rule-card"><div class="rule-num">05</div><div class="rule-text">Pray every day. Morning and evening.</div></div>
+    <div class="rule-card"><div class="rule-num">06</div><div class="rule-text">Train every day — except recovery Sunday.</div></div>
+    <div class="rule-card"><div class="rule-num">07</div><div class="rule-text">Create content every day. Script. Edit. Upload.</div></div>
+    <div class="rule-card"><div class="rule-num">08</div><div class="rule-text">Sleep at 11:00 PM. Protect tomorrow.</div></div>
+    <div class="rule-card"><div class="rule-num">09</div><div class="rule-text">Aim for consistency, not perfection.</div></div>
+    <div class="rule-card"><div class="rule-num">10</div><div class="rule-text">A missed day is a bad day. A missed week is a problem.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SUCCESS -->
+<section class="section fade-in">
+  <div class="section-eyebrow">By September</div>
+  <h2 class="section-title">What 80% Consistency Builds</h2>
+
+  <div class="success-box">
+    <p style="color: var(--muted); font-size: 0.95rem; max-width: 540px;">Follow the plan at 80% — not perfect, just consistent — and September looks like this:</p>
+
+    <div class="success-items">
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">IGCSE Physics foundations complete</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">IGCSE Chemistry foundations complete</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">Maths significantly improved</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">A-Level Computer Science started</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">Daily C++ coding habit built</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">Basketball and calisthenics improved</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">YouTube content produced consistently</div>
+      </div>
+      <div class="success-item">
+        <div class="success-check"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,5 4,8 9,2"/></svg></div>
+        <div class="success-item-text">Discipline and spiritual routine rebuilt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>PROJECT ZERO</strong> · Summer 2026 · 79 Days · Enter school ahead.
+</footer>
+
+<script>
+  // ── ROADMAP DATA ──
+  const physics = ['Measurements & Units','Motion','Forces','Energy','Pressure','Thermal Physics','Waves','Light','Sound','Electricity','Magnetism','Electromagnetism','Radioactivity','Space Physics'];
+  const chemistry = ['States of Matter','Atomic Structure','Elements, Compounds & Mixtures','Bonding','Stoichiometry','Electrochemistry','Energy Changes','Rates of Reaction','Acids & Bases','Periodic Table','Metals','Air & Water','Organic Chemistry'];
+
+  function buildRoadmap(items, containerId, key) {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    const el = document.getElementById(containerId);
+    items.forEach((name, i) => {
+      const div = document.createElement('div');
+      div.className = 'roadmap-item' + (saved.includes(i) ? ' done' : '');
+      div.innerHTML = `<div class="roadmap-num">${String(i+1).padStart(2,'0')}</div><div class="roadmap-name">${name}</div>`;
+      div.onclick = () => {
+        div.classList.toggle('done');
+        const current = JSON.parse(localStorage.getItem(key) || '[]');
+        const idx = current.indexOf(i);
+        if (idx === -1) current.push(i); else current.splice(idx, 1);
+        localStorage.setItem(key, JSON.stringify(current));
+      };
+      el.appendChild(div);
+    });
+  }
+
+  buildRoadmap(physics, 'physics-list', 'pz_physics');
+  buildRoadmap(chemistry, 'chemistry-list', 'pz_chemistry');
+
+  // ── TAB SWITCHING ──
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── DAY TRACKER ──
+  const TOTAL = 79;
+  const grid = document.getElementById('day-grid');
+  const saved = JSON.parse(localStorage.getItem('pz_days') || '[]');
+
+  function updateBar() {
+    const done = document.querySelectorAll('.day-dot.filled').length;
+    const pct = Math.round((done / TOTAL) * 100);
+    document.getElementById('days-done').textContent = done;
+    document.getElementById('pct-done').textContent = pct + '%';
+    document.getElementById('bar-fill').style.width = pct + '%';
+    document.getElementById('bar-label').textContent = done + ' / ' + TOTAL + ' days';
+  }
+
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'day-dot' + (saved.includes(i) ? ' filled' : '');
+    dot.title = 'Day ' + (i+1);
+    dot.onclick = () => {
+      dot.classList.toggle('filled');
+      const current = JSON.parse(localStorage.getItem('pz_days') || '[]');
+      const idx = current.indexOf(i);
+      if (idx === -1) current.push(i); else current.splice(idx, 1);
+      localStorage.setItem('pz_days', JSON.stringify(current));
+      updateBar();
+    };
+    grid.appendChild(dot);
+  }
+
+  updateBar();
+
+  // ── FADE IN OBSERVER ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
